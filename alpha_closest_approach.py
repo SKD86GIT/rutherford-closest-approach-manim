@@ -420,7 +420,7 @@ class AlphaClosestApproach(Scene):
 
         # Smoothly lift & compact simulation + graph into the middle band, then bring back Step-by-Step Solution + Final Answer
         self.play(
-            sim_group.animate.scale(0.74).move_to([-2.75, 0.28, 0]),
+            sim_group.animate.scale(0.74).move_to([-2.75, 0.04, 0]),
             graph_group.animate.scale(0.78).move_to([4.40, 0.62, 0]),
             run_time=1.0,
             rate_func=smooth,
@@ -508,11 +508,11 @@ class AlphaClosestApproach(Scene):
         if ans_bot.width > 3.90:
             ans_bot.scale_to_fit_width(3.90).to_corner(DR, buff=0.24)
         bot_mid_x = 0.5 * (sol_bot.get_right()[0] + ans_bot.get_left()[0])
-        bot_mid_y = sol_bot.get_center()[1]
-        opt_bot = correct_badge.copy().scale_to_fit_height(sol_bot.height * 0.96).move_to([bot_mid_x, bot_mid_y, 0])
+        opt_bot = correct_badge.copy().scale_to_fit_height(ans_bot.height)
         max_opt_w = (ans_bot.get_left()[0] - sol_bot.get_right()[0]) - 0.32
         if opt_bot.width > max_opt_w:
-            opt_bot.scale_to_fit_width(max_opt_w).move_to([bot_mid_x, bot_mid_y, 0])
+            opt_bot.scale_to_fit_width(max_opt_w)
+        opt_bot.move_to([bot_mid_x, ans_bot.get_center()[1], 0]).align_to(ans_bot, DOWN)
 
         self.play(
             FadeIn(fade_away, run_time=1.25, rate_func=smooth),
