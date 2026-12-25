@@ -1,0 +1,8 @@
+# Manim cache & intermediate files
+media/videos/*/*/partial_movie_files/
+media/Tex/
+media/texts/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
