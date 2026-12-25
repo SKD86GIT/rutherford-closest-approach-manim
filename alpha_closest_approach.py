@@ -496,4 +496,28 @@ class AlphaClosestApproach(Scene):
         # 4) Pop up 2nd time and stay on screen with a gentle elegant highlight
         self.play(FadeIn(correct_badge, scale=0.86), run_time=0.50, rate_func=smooth)
         self.play(Indicate(correct_badge, scale_factor=1.06, color=COL_KE), run_time=0.65)
-        self.wait(2.5)
+        self.wait(1.6)
+
+        # ------------------------------------------------------------------
+        # ACT 5: Grand Full-Circle Finale — Unified Dashboard Returns with
+        #        the Correct Option Card Centered Between the Two Bottom Cards
+        # ------------------------------------------------------------------
+        # Compute clean bottom-row target positions (total width = 6.2 + 2.55 + 3.85 = 12.60 inside 13.74)
+        sol_bot = sol_final.copy().scale_to_fit_width(6.20).to_corner(DL, buff=0.24)
+        ans_bot = ans_card.copy().scale_to_fit_height(sol_bot.height).to_corner(DR, buff=0.24)
+        if ans_bot.width > 3.90:
+            ans_bot.scale_to_fit_width(3.90).to_corner(DR, buff=0.24)
+        bot_mid_x = 0.5 * (sol_bot.get_right()[0] + ans_bot.get_left()[0])
+        bot_mid_y = sol_bot.get_center()[1]
+        opt_bot = correct_badge.copy().scale_to_fit_height(sol_bot.height * 0.96).move_to([bot_mid_x, bot_mid_y, 0])
+        max_opt_w = (ans_bot.get_left()[0] - sol_bot.get_right()[0]) - 0.32
+        if opt_bot.width > max_opt_w:
+            opt_bot.scale_to_fit_width(max_opt_w).move_to([bot_mid_x, bot_mid_y, 0])
+
+        self.play(
+            FadeIn(fade_away, run_time=1.25, rate_func=smooth),
+            Transform(sol_final, sol_bot, run_time=1.25, rate_func=smooth),
+            Transform(correct_badge, opt_bot, run_time=1.25, rate_func=smooth),
+            Transform(ans_card, ans_bot, run_time=1.25, rate_func=smooth),
+        )
+        self.wait(2.8)
