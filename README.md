@@ -415,3 +415,24 @@ Read at a calm, steady classroom pace (~130–140 WPM). Each timestamp matches t
 | **0:34 – 0:39** | Unified closing dashboard (all elements on screen) | *"Everything lines up—both the algebra and the potential energy curve confirm the same result."* |
 | **0:39 – 0:49** | Focused finale: Solution & Final Answer center, **CORRECT OPTION: 4d** fades out slowly, pops up twice, and stays | *"Halving the speed cuts kinetic energy to one-fourth, pushing the distance of closest approach out to 4d. The correct option is 4d."* |
 | **0:49 – 0:53** | Grand full-circle dashboard returns with **CORRECT OPTION: 4d** seated cleanly between the two bottom cards | *"Pause here if you'd like to review the complete derivation, graph, and final answer all on one screen."* |
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+### 1. Why did `$...$` / `$$...$$` LaTeX formulas show as raw text in Chrome, and how was it fixed?
+Browser Markdown Viewer extensions typically render standard Markdown/HTML without loading KaTeX or MathJax, so raw `$...$` syntax displays literally. Replacing all formulas in `README.md` with universal **Unicode + HTML math** (`α`, `ε<sub>0</sub>`, `<sup>2</sup>`, `∝`, `⇒`) makes the document render identically in Chrome, GitHub, VS Code, and exported PDFs without external math scripts.
+
+### 2. How do I convert `README.md` to PDF without LaTeX errors or clipped code lines?
+In `D:\Sandbox\python-projects\md-to-pdf`, `md_to_pdf.py` was upgraded to:
+- Protect `$...$` / `$$...$$` math before Python-Markdown runs and render it via KaTeX in Playwright Chromium.
+- Wrap long code lines (`white-space: pre-wrap; overflow-wrap: anywhere;`) and allow multi-page code pagination (`page-break-inside: auto`) in `templates/style.css` so no Python lines clip on the right margin.
+- Load via a temporary local `file://` HTML file with `<base href="...">` so linked local images (such as `lastFraame_Screenshot 2026-12-25 150722.png`) embed reliably in the PDF.
+
+### 3. How was the question reveal speed matched to the Step-by-Step Solution speed?
+In **Act 0**, each line of the question was slowed from `run_time=0.55` (no pause) to `run_time=0.95` followed by `self.wait(0.45)`—matching the exact cadence of **Act 1.5** (`Step 1`–`Step 4`).
+
+### 4. How does the final double pop-up spotlight (Act 4) and full-circle 3-card return (Act 5) work?
+- **Act 4**: `fade_away` (Question box, title, scaling badge, simulation, and graph) fades out while `sol_final` and `ans_card` glide smoothly to `y = 0`. The glowing `CORRECT OPTION (4d)` badge appears at the exact horizontal midpoint `0.5 * (sol_final.get_right()[0] + ans_card.get_left()[0])`, fades out slowly (`1.05s`), pops up twice, and receives an `Indicate()` highlight.
+- **Act 5**: All background elements fade back in while the three cards transform smoothly into the bottom row. `opt_bot` matches `ans_bot.height` and calls `.align_to(ans_bot, DOWN)` so its bottom edge aligns pixel-for-pixel with both `Step-by-Step Solution` and `FINAL ANSWER`, and its top edge aligns pixel-for-pixel with `FINAL ANSWER`.
+
