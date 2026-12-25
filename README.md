@@ -33,7 +33,7 @@ When the initial speed is reduced to half (<i>v</i><sub>2</sub> = <i>v</i> / 2):
 ## Repository Contents
 
 - [`alpha_closest_approach.py`](alpha_closest_approach.py) — Final Manim CE scene script (1080p60, zero-LaTeX Pango math, Velocity-Verlet ODE solver)
-- [`media/videos/alpha_closest_approach/1080p60/AlphaClosestApproach.mp4`](media/videos/alpha_closest_approach/1080p60/AlphaClosestApproach.mp4) — Final rendered 1080p60 MP4 (~48s)
+- [`media/videos/alpha_closest_approach/1080p60/AlphaClosestApproach.mp4`](media/videos/alpha_closest_approach/1080p60/AlphaClosestApproach.mp4) — Final rendered 1080p60 MP4 (53.6s)
 - [`requirements.txt`](requirements.txt) — Python dependencies (`manim>=0.22.0`, `numpy>=2.0.0`)
 - [`README.md`](README.md) — Full physics notes, step-by-step script evolution log, complete source code, and synced voiceover script
 
@@ -52,7 +52,7 @@ Quality flags: `-ql` (480p15 preview) • `-qm` (720p30) • `-qh` (1080p60) •
 
 ## Step-by-Step Script Evolution (From First Draft to Final Render)
 
-This project was built iteratively across 7 conversation stages, with visual frame-by-frame QC after each render:
+This project was built iteratively across 8 conversation stages, with visual frame-by-frame QC after each render:
 
 ### Stage 1 — Initial Prototype (`MathTex` + Velocity-Verlet Physics)
 - Built `simulate_head_on_coulomb()` using **Velocity-Verlet integration** of <i>x</i>̈ = −<i>k</i> / <i>r</i><sup>2</sup> (<i>k</i> = ½ <i>v</i><sub>0</sub><sup>2</sup> <i>d</i><sub>min</sub>) so both α-particles decelerate smoothly under real 1/<i>r</i><sup>2</sup> Coulomb repulsion, stop momentarily at the exact turning points (<i>d</i> and 4<i>d</i>), and rebound with reversing velocity arrows.
@@ -86,6 +86,12 @@ This project was built iteratively across 7 conversation stages, with visual fra
 - Added **Act 4** after the unified dashboard:
   - Everything else (`q_card`, `title`, `law_badge`, `sim_group`, `graph_group`) fades out cleanly while the **Step-by-Step Solution** card and **Final Answer** card glide smoothly up to the vertical middle of the screen (`y = 0`).
   - A glowing **CORRECT OPTION (`4d`)** badge appears at the exact geometric center between the two cards, disappears slowly (`1.05s`), and then pops up **2 more times** before staying cleanly highlighted on screen.
+
+### Stage 8 — Act 5: Grand Full-Circle Closing Dashboard (3-Card Bottom Row)
+- Added **Act 5** right after the double pop-up spotlight so the full unified screen returns before ending the video—now with the **CORRECT OPTION (`4d`)** card seated cleanly in the middle between the two bottom cards:
+  1. **Compute bottom-row targets**: Created scaled copies `sol_bot` (`scale_to_fit_width(6.20).to_corner(DL, buff=0.24)`) and `ans_bot` (matched height, capped at width `3.90`, `to_corner(DR, buff=0.24)`).
+  2. **Center the Correct Option card dynamically**: Computed `bot_mid_x = 0.5 * (sol_bot.get_right()[0] + ans_bot.get_left()[0])` and clamped `opt_bot` width to `max_opt_w = (ans_bot.get_left()[0] - sol_bot.get_right()[0]) - 0.32` so all three bottom cards sit evenly spaced with zero overlap.
+  3. **Simultaneous smooth return**: Played `FadeIn(fade_away)` alongside `Transform(sol_final, sol_bot)`, `Transform(correct_badge, opt_bot)`, and `Transform(ans_card, ans_bot)` (`run_time=1.25`, `rate_func=smooth`), holding for `2.8s` on the final complete frame.
 
 ---
 
@@ -370,12 +376,32 @@ class AlphaClosestApproach(Scene):
         self.wait(0.2)
         self.play(FadeIn(correct_badge, scale=0.86), run_time=0.50, rate_func=smooth)
         self.play(Indicate(correct_badge, scale_factor=1.06, color=COL_KE), run_time=0.65)
-        self.wait(2.5)
+        self.wait(1.6)
+
+        # ACT 5: Grand Full-Circle Finale — Unified Dashboard Returns with Correct Option Centered in Bottom Row
+        sol_bot = sol_final.copy().scale_to_fit_width(6.20).to_corner(DL, buff=0.24)
+        ans_bot = ans_card.copy().scale_to_fit_height(sol_bot.height).to_corner(DR, buff=0.24)
+        if ans_bot.width > 3.90:
+            ans_bot.scale_to_fit_width(3.90).to_corner(DR, buff=0.24)
+        bot_mid_x = 0.5 * (sol_bot.get_right()[0] + ans_bot.get_left()[0])
+        bot_mid_y = sol_bot.get_center()[1]
+        opt_bot = correct_badge.copy().scale_to_fit_height(sol_bot.height * 0.96).move_to([bot_mid_x, bot_mid_y, 0])
+        max_opt_w = (ans_bot.get_left()[0] - sol_bot.get_right()[0]) - 0.32
+        if opt_bot.width > max_opt_w:
+            opt_bot.scale_to_fit_width(max_opt_w).move_to([bot_mid_x, bot_mid_y, 0])
+
+        self.play(
+            FadeIn(fade_away, run_time=1.25, rate_func=smooth),
+            Transform(sol_final, sol_bot, run_time=1.25, rate_func=smooth),
+            Transform(correct_badge, opt_bot, run_time=1.25, rate_func=smooth),
+            Transform(ans_card, ans_bot, run_time=1.25, rate_func=smooth),
+        )
+        self.wait(2.8)
 ```
 
 ---
 
-## Voiceover Script (~48 Seconds — Synced to `AlphaClosestApproach.mp4`)
+## Voiceover Script (~53 Seconds — Synced to `AlphaClosestApproach.mp4`)
 
 Read at a calm, steady classroom pace (~130–140 WPM). Each timestamp matches the exact visual cue in the rendered 1080p60 video.
 
@@ -387,4 +413,5 @@ Read at a calm, steady classroom pace (~130–140 WPM). Each timestamp matches t
 | **0:16 – 0:23** | Step-by-Step Solution card (Steps 1 to 4) | *"Now plug in the numbers. Initially, speed v gives distance d. Since d scales as 1 over v², the ratio d₂ over d₁ equals (v₁/v₂)². Substituting v₂ = v/2, the ratio becomes 2², which is 4. So the new distance of closest approach is 4d—four times farther out."* |
 | **0:23 – 0:34** | Dual-lane Coulomb simulation (<i>v</i> vs <i>v</i>/2) + live <i>U</i>(<i>r</i>) ∝ 1/<i>r</i> curve | *"Watch what this looks like in real time. Both particles feel the exact same 1/r² Coulomb repulsion. The cyan particle at speed v climbs all the way up the U(r) curve to energy K and turns around at distance d. The coral particle at half the speed carries only one-fourth the kinetic energy, K/4, so it hits the potential barrier much earlier—turning around cleanly at 4d."* |
 | **0:34 – 0:39** | Unified closing dashboard (all elements on screen) | *"Everything lines up—both the algebra and the potential energy curve confirm the same result."* |
-| **0:39 – 0:48** | Focused finale: Solution & Final Answer center, **CORRECT OPTION: 4d** pops up twice and stays | *"Halving the speed cuts kinetic energy to one-fourth, pushing the distance of closest approach out to 4d. The correct option is 4d."* |
+| **0:39 – 0:49** | Focused finale: Solution & Final Answer center, **CORRECT OPTION: 4d** fades out slowly, pops up twice, and stays | *"Halving the speed cuts kinetic energy to one-fourth, pushing the distance of closest approach out to 4d. The correct option is 4d."* |
+| **0:49 – 0:53** | Grand full-circle dashboard returns with **CORRECT OPTION: 4d** seated cleanly between the two bottom cards | *"Pause here if you'd like to review the complete derivation, graph, and final answer all on one screen."* |
