@@ -6,6 +6,12 @@ A physically faithful **1080p60 Manim Community Edition** animation and step-by-
 
 ---
 
+## Final Rendered Preview
+
+![Final Unified Closing Frame](lastFraame_Screenshot%202026-12-25%20150722.png)
+
+---
+
 ## Physics Summary
 
 By conservation of mechanical energy, when an $\alpha$-particle (charge $+2e$, mass $m$) approaches a stationary heavy nucleus (charge $+Ze$) from infinity and momentarily stops at distance $d$:
@@ -489,3 +495,19 @@ class AlphaClosestApproach(Scene):
         )
         self.wait(3.0)
 ```
+
+---
+
+## Voiceover Script (~41 Seconds — Synced to `AlphaClosestApproach.mp4`)
+
+Read at a calm, steady classroom pace (~130–140 WPM). Each timestamp matches the exact visual cue in the rendered 1080p60 video.
+
+| Timestamp | Visual On Screen | Voiceover Line |
+| :--- | :--- | :--- |
+| **0:00 – 0:08** | Question appears line by line inside the card | *"Let's solve a classic Class 12 Physics problem: an alpha particle is fired head-on toward a stationary target nucleus with speed $v$, and reaches a distance of closest approach $d$. If we cut its initial speed in half, what happens to the new distance of closest approach?"* |
+| **0:08 – 0:11** | Question card spins 360° and docks in the top-left corner | *"Let's pin the question in the corner and break down the physics."* |
+| **0:11 – 0:16** | Energy conservation formula & $d \propto 1/v^2$ derivation | *"At the turning point, the alpha particle momentarily stops—so all of its initial kinetic energy, $\frac{1}{2}mv^2$, converts completely into electrostatic potential energy, $\frac{1}{4\pi\varepsilon_0}\frac{(2e)(Ze)}{d}$. Rearranging for $d$ gives the key relationship: distance of closest approach is inversely proportional to $v^2$."* |
+| **0:16 – 0:23** | Step-by-Step Solution card (Steps 1 to 4) | *"Now plug in the numbers. Initially, speed $v$ gives distance $d$. Since $d$ scales as $1/v^2$, the ratio $d_2$ over $d_1$ equals $(v_1/v_2)^2$. Substituting $v_2 = v/2$, the ratio becomes $2^2$, which is $4$. So the new distance of closest approach is $4d$—four times farther out."* |
+| **0:23 – 0:34** | Dual-lane Coulomb simulation ($v$ vs $v/2$) + live $U(r) \propto 1/r$ curve | *"Watch what this looks like in real time. Both particles feel the exact same $1/r^2$ Coulomb repulsion. The cyan particle at speed $v$ climbs all the way up the $U(r)$ curve to energy $K$ and turns around at distance $d$. The coral particle at half the speed carries only one-fourth the kinetic energy, $K/4$, so it hits the potential barrier much earlier—turning around cleanly at $4d$."* |
+| **0:34 – 0:41** | Unified closing dashboard (Question + Simulation + Graph + Solution + Final Answer) | *"So remember the rule: halving the speed cuts kinetic energy to one-fourth, which pushes the distance of closest approach out to $4d$."* |
+
