@@ -430,4 +430,70 @@ class AlphaClosestApproach(Scene):
             FadeIn(ans_card, shift=UP * 0.18),
             run_time=1.1,
         )
-        self.wait(3.0)
+        self.wait(2.2)
+
+        # ------------------------------------------------------------------
+        # ACT 4: Focused Finale — Solution & Final Answer Glide to Center,
+        #        Everything Else Fades Out, Correct Option Appears in Middle,
+        #        Fades Out Slowly, Then Pops Up 2 Times and Stays on Screen
+        # ------------------------------------------------------------------
+        fade_away = VGroup(
+            q_card, title, law_badge, law_box,
+            sim_group, graph_group,
+        )
+
+        # Smoothly clear screen while moving Solution (left-mid) & Final Answer (right-mid) to y = 0
+        self.play(
+            FadeOut(fade_away, run_time=1.1, rate_func=smooth),
+            sol_final.animate.scale_to_fit_width(5.65).move_to([-3.88, 0.0, 0]),
+            ans_card.animate.scale_to_fit_width(3.65).move_to([4.92, 0.0, 0]),
+            run_time=1.35,
+            rate_func=smooth,
+        )
+        self.wait(0.3)
+
+        # Compute exact geometric midpoint between sol_final (left) and ans_card (right)
+        mid_x = 0.5 * (sol_final.get_right()[0] + ans_card.get_left()[0])
+
+        opt_kicker = Text("CORRECT OPTION", font="Segoe UI", font_size=16, weight=BOLD, color=COL_KE)
+        opt_value = math_text("<b>4<i>d</i></b>", font_size=52, color=WHITE)
+        opt_sub = Text("(4 times initial d)", font="Segoe UI", font_size=15, color=COL_MUTED)
+        opt_content = VGroup(opt_kicker, opt_value, opt_sub).arrange(DOWN, buff=0.14)
+        opt_glow = RoundedRectangle(
+            width=opt_content.width + 0.72,
+            height=opt_content.height + 0.58,
+            corner_radius=0.18,
+            color=COL_KE,
+            stroke_width=3.2,
+            fill_color="#064E3B",
+            fill_opacity=0.22,
+        )
+        opt_box = RoundedRectangle(
+            width=opt_content.width + 0.56,
+            height=opt_content.height + 0.44,
+            corner_radius=0.15,
+            color=COL_KE,
+            stroke_width=2.2,
+            fill_color=COL_CARD,
+            fill_opacity=0.96,
+        )
+        correct_badge = VGroup(opt_glow, opt_box, opt_content).move_to([mid_x, 0.0, 0])
+
+        # 1) Appear once cleanly in the middle
+        self.play(FadeIn(correct_badge, scale=0.84), run_time=0.85, rate_func=smooth)
+        self.wait(0.6)
+
+        # 2) Disappear slowly
+        self.play(FadeOut(correct_badge), run_time=1.05, rate_func=smooth)
+        self.wait(0.25)
+
+        # 3) Pop up 1st time
+        self.play(FadeIn(correct_badge, scale=0.86), run_time=0.45, rate_func=smooth)
+        self.wait(0.45)
+        self.play(FadeOut(correct_badge), run_time=0.45, rate_func=smooth)
+        self.wait(0.2)
+
+        # 4) Pop up 2nd time and stay on screen with a gentle elegant highlight
+        self.play(FadeIn(correct_badge, scale=0.86), run_time=0.50, rate_func=smooth)
+        self.play(Indicate(correct_badge, scale_factor=1.06, color=COL_KE), run_time=0.65)
+        self.wait(2.5)
